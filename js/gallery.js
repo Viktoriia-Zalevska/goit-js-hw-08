@@ -64,47 +64,32 @@ const images = [
   },
 ];
 
-const galleryEl = document.querySelector(".js-gallery");
+const galleryEl = document.querySelector(".gallery");
 const gelleryMarkup = createGalleryMarkup(images);
-renderGalleryMarkup(galleryEl, gelleryMarkup);
 
-function createCardMarkup({ preview, original, description }) {
-  return `
-      <li class="gallery-item">
-      <a class="gallery-link" href="${original}">
-        <img
-          class="gallery-image"
-          src="${preview}"
-          data-source="${original}"
-          alt="${description}"
-        />
-      </a>
-    </li>
-`;
+galleryEl.insertAdjacentHTML("beforeend", gelleryMarkup);
+
+function createGalleryMarkup(images) {
+  return images
+    .map(
+      ({ preview, original, description }) => `
+        <li class="gallery-item">
+          <a class="gallery-link" href="${original}">
+            <img
+              class="gallery-image"
+              src="${preview}"
+              data-source="${original}"
+              alt="${description}"
+            />
+          </a>
+        </li>
+      `,
+    )
+    .join("");
 }
 
-function createGalleryMarkup(cards) {
-  return cards.map((card) => createCardMarkup(card)).join("");
-}
-
-function renderGallery(outputEl, markup) {
+function renderGalleryMarkup(outputEl, markup) {
   outputEl.innerHTML = markup;
 }
 
-function onClickGallery(e) {
-  e.preventDefault();
-
-  if (!e.target.classList.contains("gallery-image")) {
-    return;
-  }
-
-  const { source } = e.target.dataset;
-
-  basicLightbox
-    .create(
-      `
-    <img src="${source}" width="800" height="600">
-`,
-    )
-    .show();
-}
+renderGalleryMarkup(galleryEl, createGalleryMarkup(images));
