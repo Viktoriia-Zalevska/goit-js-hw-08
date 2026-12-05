@@ -63,3 +63,48 @@ const images = [
     description: "Lighthouse Coast Sea",
   },
 ];
+
+const galleryEl = document.querySelector(".js-gallery");
+const gelleryMarkup = createGalleryMarkup(images);
+renderGalleryMarkup(galleryEl, gelleryMarkup);
+
+function createCardMarkup({ preview, original, description }) {
+  return `
+      <li class="gallery-item">
+      <a class="gallery-link" href="${original}">
+        <img
+          class="gallery-image"
+          src="${preview}"
+          data-source="${original}"
+          alt="${description}"
+        />
+      </a>
+    </li>
+`;
+}
+
+function createGalleryMarkup(cards) {
+  return cards.map((card) => createCardMarkup(card)).join("");
+}
+
+function renderGallery(outputEl, markup) {
+  outputEl.innerHTML = markup;
+}
+
+function onClickGallery(e) {
+  e.preventDefault();
+
+  if (!e.target.classList.contains("gallery-image")) {
+    return;
+  }
+
+  const { source } = e.target.dataset;
+
+  basicLightbox
+    .create(
+      `
+    <img src="${source}" width="800" height="600">
+`,
+    )
+    .show();
+}
