@@ -65,6 +65,7 @@ const images = [
 ];
 
 
+
 const galleryEl = document.querySelector(".gallery");
 
 function createGalleryMarkup(images) {
@@ -86,10 +87,13 @@ function createGalleryMarkup(images) {
     .join("");
 }
 
+// Рендеримо галерею тільки один раз
+galleryEl.insertAdjacentHTML(
+  "beforeend",
+  createGalleryMarkup(images)
+);
 
-galleryEl.innerHTML = createGalleryMarkup(images);
-
-
+// Делегування подій
 galleryEl.addEventListener("click", event => {
   event.preventDefault();
 
@@ -99,6 +103,7 @@ galleryEl.addEventListener("click", event => {
     return;
   }
 
+  // Створюємо модальне вікно
   const instance = basicLightbox.create(`
     <img
       src="${image.dataset.source}"
@@ -106,5 +111,6 @@ galleryEl.addEventListener("click", event => {
     />
   `);
 
+  // Відкриваємо модальне вікно
   instance.show();
 });
