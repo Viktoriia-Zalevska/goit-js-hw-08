@@ -64,10 +64,8 @@ const images = [
   },
 ];
 
-const galleryEl = document.querySelector(".gallery");
-const gelleryMarkup = createGalleryMarkup(images);
 
-galleryEl.insertAdjacentHTML("beforeend", gelleryMarkup);
+const galleryEl = document.querySelector(".gallery");
 
 function createGalleryMarkup(images) {
   return images
@@ -88,8 +86,25 @@ function createGalleryMarkup(images) {
     .join("");
 }
 
-function renderGalleryMarkup(outputEl, markup) {
-  outputEl.innerHTML = markup;
-}
 
-renderGalleryMarkup(galleryEl, createGalleryMarkup(images));
+galleryEl.innerHTML = createGalleryMarkup(images);
+
+
+galleryEl.addEventListener("click", event => {
+  event.preventDefault();
+
+  const image = event.target.closest(".gallery-image");
+
+  if (!image) {
+    return;
+  }
+
+  const instance = basicLightbox.create(`
+    <img
+      src="${image.dataset.source}"
+      alt="${image.alt}"
+    />
+  `);
+
+  instance.show();
+});
